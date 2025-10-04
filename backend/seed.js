@@ -84,6 +84,7 @@ const seedDatabase = async () => {
         images: ["/uploads/vehicle-1759312189175-520319921.png"]
       },
       {
+        
         plateNumber: 'DEF456',
         make: 'Tesla',
         model: 'Model 3',

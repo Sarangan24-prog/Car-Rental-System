@@ -312,3 +312,28 @@ module.exports = {
   logout,
   updateUserProfile
 };
+exports.getMe = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select("-password");
+    res.json(user);
+  } catch (err) {
+    res.status(500).json({ error: "Server error" });
+  }
+};
+
+exports.updateUser = async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+
+    const updatedFields = { name, email };
+    if (password) updatedFields.password = await bcrypt.hash(password, 10);
+
+    const updatedUser = await User.findByIdAndUpdate(req.user.id, updatedFields, {
+      new: true,
+    });
+
+    res.json({ success: true, user: updatedUser });
+  } catch (err) {
+    res.status(500).json({ error: "Error updating user" });
+  }
+};

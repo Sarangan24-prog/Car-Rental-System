@@ -7,6 +7,7 @@ import { Car, Menu, User, LogOut, MessageSquare } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { ConnectionStatus } from '@/components/common/ConnectionStatus';
 
+ 
 const Navbar: React.FC = () => {
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
@@ -125,6 +126,12 @@ const Navbar: React.FC = () => {
                             My Complaints
                           </Link>
                         </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+  <Link to="/customer/profile" className="flex items-center">
+    <User className="mr-2 h-4 w-4" />
+    Profile
+  </Link>
+</DropdownMenuItem>
                       </>
                     )}
                     <DropdownMenuItem onClick={handleLogout} className="flex items-center">

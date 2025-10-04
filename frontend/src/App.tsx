@@ -2,6 +2,11 @@ import { Toaster } from './components/ui/sonner';
 import { TooltipProvider } from './components/ui/tooltip';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
+import Profile from './pages/customer/profile';
+ 
+
+
+<Route path="/customer/profile" element={<Profile />} />
 
 import Navbar from '@/components/common/Navbar';
 import Footer from '@/components/common/Footer';
@@ -98,6 +103,15 @@ const App = () => (
                 <FileComplaint />
               </ProtectedRoute>
             } />
+            <Route
+             path="/customer/profile"
+                 element={
+               <ProtectedRoute allowedRoles={["customer"]}>
+              <Profile />
+               </ProtectedRoute>
+                  }
+/>
+
             <Route path="/complaints" element={
               <ProtectedRoute allowedRoles={['customer', 'admin']}>
                 <MyComplaints />
